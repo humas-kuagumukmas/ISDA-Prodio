@@ -1,0 +1,178 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-arabic: "Amiri", "Traditional Arabic", serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-paper: #f8f6f1;
+  --color-paper-muted: #f0ece3;
+  --color-ink: #24211d;
+  --color-ink-muted: #635c52;
+  --color-line: #e4dfd5;
+  --color-emerald-deep: #143a2f;
+  --color-emerald-soft: #1f5343;
+  --color-bronze: #94662a;
+  --color-bronze-light: #b88743;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  h1,
+  h2,
+  .font-display {
+    text-wrap: balance;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.font-arabic {
+  font-family: var(--font-arabic);
+  line-height: 2.15;
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #d6cfc2;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #b8afa0;
+}
+
+/* Subtle Islamic geometric lattice accent used cleanly on footer/empty frame */
+.lattice-surface {
+  background-image:
+    radial-gradient(circle at 0 0, rgba(20, 58, 47, 0.04) 1px, transparent 1px),
+    radial-gradient(circle at 12px 12px, rgba(148, 102, 42, 0.05) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* Compact readable styling for official Ceramah F4 sheets (2 pages, ~4500 chars) */
+.ceramah-body .idaps-prose {
+  font-size: 13.5px;
+  line-height: 1.62;
+}
+
+.ceramah-body .idaps-prose p {
+  line-height: 1.62;
+  text-align: justify;
+}
+
+.ceramah-body .idaps-prose p[dir='rtl'] {
+  font-family: var(--font-arabic);
+  font-size: 12pt;
+  line-height: 2;
+  padding: 0.25rem 0;
+  margin-top: 0.5rem;
+  margin-bottom: 0.5rem;
+  background-color: transparent;
+  border: none;
+  border-radius: 0;
+  text-align: right;
+  color: #1f1c18;
+}
+
+.ceramah-body .idaps-prose > * + * {
+  margin-top: 0.65rem;
+}
+
+/* Smooth print layout for Ceramah & Penyuluhan documents */
+@media print {
+  @page {
+    /* default A4 untuk mode selain /ceramah */
+    margin: 14mm;
+    size: A4;
+  }
+
+  @page ceramah {
+    /* F4 (215 x 330 mm): atas 2 cm, kanan 1,5 cm, bawah 1,5 cm, kiri 2,5 cm */
+    margin: 20mm 15mm 15mm 25mm;
+    size: 215mm 330mm;
+  }
+
+  [data-ceramah-document='true'] {
+    page: ceramah;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #111111 !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only {
+    display: block !important;
+  }
+
+  .print-canvas {
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    background: #ffffff !important;
+    max-width: none !important;
+  }
+
+  /* Prevent cutting images, Arabic text blocks, tables, and signature blocks across pages */
+  [data-signature-block],
+  [data-ceramah-kop],
+  [data-ceramah-identity],
+  [dir='rtl'],
+  p[dir='rtl'],
+  li[dir='rtl'],
+  img,
+  svg,
+  figure,
+  blockquote,
+  pre,
+  tr,
+  thead {
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+  h1,
+  h2,
+  h3 {
+    break-after: avoid !important;
+    page-break-after: avoid !important;
+  }
+
+  p,
+  li {
+    orphans: 3;
+    widows: 3;
+  }
+}
+
+.print-only {
+  display: none;
+}
